@@ -1,5 +1,5 @@
-from tkinter import Tk, W, E, BooleanVar,IntVar, Text,Scrollbar,END,messagebox
-from tkinter.ttk import Frame,Label, Button,Entry, Checkbutton
+from tkinter import Tk, W, E, BooleanVar,IntVar, Text,Scrollbar,END,messagebox, Button
+from tkinter.ttk import Frame,Label, Entry, Checkbutton
 import string, random
 
 class UI(Frame):
@@ -12,37 +12,47 @@ class UI(Frame):
     def initUI(self):
         self.window=self.master
         self.window.title('Random Password Generator')
-        self.window.geometry("325x350")
+        self.window.geometry("400x450")
+        
+        # Define fonts
+        font_style = ("Arial", 10)
+        btn_font = ("Arial", 10, "bold")
+
         self.columnconfigure(0, pad=3)
         self.columnconfigure(1, pad=3)
-        self.rowconfigure(0, pad=3)
-        self.rowconfigure(1, pad=3)
-        self.rowconfigure(2, pad=3)
-        self.rowconfigure(3, pad=3)
-        self.rowconfigure(4, pad=3)
-        self.rowconfigure(5, pad=3)
-        self.rowconfigure(6, pad=3)
-        self.rowconfigure(7, pad=3)
-        self.Label1=Label(self.window, text="Password length").grid(row=0, column=0, pady=5)
-        self.Label2=Label(self.window, text="How many password would you like?").grid(row=1, column=0, padx=10,pady=5)
-        self.length=Entry(self.window,width=5)
-        self.length.grid(row=0,column=1, sticky=W, padx=5)
-        self.much=Entry(self.window,width=5)
-        self.much.grid(row=1,column=1, sticky=W,padx=5)
+        
+        # Row configurations
+        for i in range(8):
+            self.rowconfigure(i, pad=3)
+
+        self.Label1=Label(self.window, text="Password length", font=font_style).grid(row=0, column=0, pady=10, padx=10, sticky=W)
+        self.Label2=Label(self.window, text="Password count", font=font_style).grid(row=1, column=0, pady=10, padx=10, sticky=W)
+        
+        self.length=Entry(self.window, width=10, font=font_style)
+        self.length.grid(row=0, column=1, sticky=W, padx=10)
+        
+        self.much=Entry(self.window, width=10, font=font_style)
+        self.much.grid(row=1, column=1, sticky=W, padx=10)
+        
         self.numbers=IntVar(self.window)
         self.numbers.set(0)
-        self.Label3=Label(self.window, text="Include numbers").grid(row=2, column=0, pady=5)
-        self.b1=Checkbutton(self.window, variable=self.numbers,offvalue=0, onvalue=1).grid(row=2,column=1)
+        self.Label3=Label(self.window, text="Include numbers", font=font_style).grid(row=2, column=0, pady=10, padx=10, sticky=W)
+        self.b1=Checkbutton(self.window, variable=self.numbers, offvalue=0, onvalue=1).grid(row=2, column=1, sticky=W, padx=10)
+        
         self.spechar=IntVar()
         self.spechar.set(0)
-        self.Label4=Label(self.window, text="Include special characters").grid(row=3, column=0, pady=5)
-        self.ckb1=Checkbutton(self.window, variable=self.spechar).grid(row=3,column=1)
+        self.Label4=Label(self.window, text="Include special characters", font=font_style).grid(row=3, column=0, pady=10, padx=10, sticky=W)
+        self.ckb1=Checkbutton(self.window, variable=self.spechar).grid(row=3, column=1, sticky=W, padx=10)
+        
         self.bt1= Button(
-            self.window, text='Generate', command= self.generate).grid(row=4,columnspan=2,padx=10,sticky=W+E)
-        self.text=Text(self.window, height=10, width=38)
+            self.window, text='Generate', command=self.generate, font=btn_font, bg="#dddddd", padx=5, pady=5
+        ).grid(row=4, columnspan=2, padx=20, pady=20, sticky=W+E)
+        
+        self.text=Text(self.window, height=10, width=40, font=("Consolas", 10))
         self.text.grid(row=5, columnspan=2, padx=10, pady=5)
-        self.scroll=Scrollbar(self.window,orient="vertical", width=20,command=self.text.yview)
-        self.scroll.grid(row=5, column=1,padx=5,pady=5,sticky='nse')
+        
+        self.scroll=Scrollbar(self.window, orient="vertical", width=20, command=self.text.yview)
+        self.scroll.grid(row=5, column=1, padx=5, pady=5, sticky='nse')
         self.text['yscrollcommand'] = self.scroll.set
 
 
@@ -92,7 +102,7 @@ class UI(Frame):
                 password.append(password1)
         self.text.delete(1.0, END)
         for i in password:
-            self.text.insert('2.0', i+'\n')
+            self.text.insert(END, i+'\n')
         return
 
     def runUI(self):

@@ -1,4 +1,4 @@
-from Classes.__UI import UI
+from __UI import UI
 
 app = UI()
 app.runUI()
